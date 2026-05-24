@@ -1,73 +1,138 @@
-# React + TypeScript + Vite
+# Stopwatch Timer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple stopwatch and timer application built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+![Screenshot (262)](./src/assets/Screenshot%20(262).png)
+![Screenshot (263)](./src/assets/Screenshot%20(263).png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Folder Structure
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+stopwatch-timer/
+├── public/
+├── src/
+│   ├── assets/
+│   │   ├── Screenshot (262).png
+│   │   └── Screenshot (263).png
+│   ├── components/
+│   │   ├── Stopwatch.tsx
+│   │   └── Timer.tsx
+│   ├── App.tsx
+│   ├── index.css
+│   └── main.tsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package.json
+├── pnpm-lock.yaml
+├── tsconfig.app.json
+├── tsconfig.json
+├── tsconfig.node.json
+├── tsconfig.tsbuildinfo
+└── vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## How to Run Locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Follow these steps to run the project on your local machine:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
+
+- Node.js (version 18 or higher recommended)
+- Package manager (npm, yarn, or pnpm)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd stopwatch-timer
+   ```
+
+2. Install dependencies:
+   ```bash
+   # Using npm
+   npm install
+   
+   # Or using yarn
+   yarn install
+   
+   # Or using pnpm (recommended as lockfile exists)
+   pnpm install
+   ```
+
+### Development Server
+
+Start the development server with hot reload:
+
+```bash
+# Using npm
+npm run dev
+
+# Using yarn
+yarn dev
+
+# Using pnpm
+pnpm dev
 ```
+
+The application will be available at `http://localhost:5173` (or another port if 5173 is in use).
+
+### Build for Production
+
+To create a production build:
+
+```bash
+# Using npm
+npm run build
+
+# Using yarn
+yarn build
+
+# Using pnpm
+pnpm build
+```
+
+The built files will be in the `dist/` directory.
+
+### Preview Production Build
+
+To preview the production build locally:
+
+```bash
+# Using npm
+npm run preview
+
+# Using yarn
+yarn preview
+
+# Using pnpm
+pnpm preview
+```
+
+### Linting
+
+To run ESLint for code quality checks:
+
+```bash
+# Using npm
+npm run lint
+
+# Using yarn
+yarn lint
+
+# Using pnpm
+pnpm lint
+```
+
+## Technologies Used
+
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- ESLint
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
