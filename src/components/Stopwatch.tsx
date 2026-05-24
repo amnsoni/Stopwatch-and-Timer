@@ -10,7 +10,9 @@ const Stopwatch = () => {
             intervalId = setInterval(()=> setTime(prev => (prev + 1)), 10)
         }
 
-        return () => clearInterval(intervalId);
+        return () => {
+            if(intervalId) clearInterval(intervalId);
+        }
     },[time, running]);
 
     const hours = Math.floor(time / 360000);

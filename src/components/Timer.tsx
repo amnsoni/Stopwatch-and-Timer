@@ -44,6 +44,7 @@ const InputTime = ({ inputs, setInputs }: InputTimeProps) => {
                             <input
                                 className='text-gray-600 font-medium w-16 text-center text-5xl outline-none bg-transparent'
                                 type="number"
+                                //@ts-ignore
                                 value={inputs[key]}
                                 min={0}
                                 max={max}
@@ -61,12 +62,13 @@ const InputTime = ({ inputs, setInputs }: InputTimeProps) => {
 const Timer = () => {
     const [state, setState] = useState<'idle' | 'running' | 'paused' | 'done'>('idle');
     const [inputs, setInputs] = useState({ h: 0, m: 1, s: 0 });
+    // @ts-ignore
     const [totalSec, setTotalSec] = useState<number>(0);
     const [remainingTime, setRemainingTime] = useState<number>(0);
-    let intervalRef = useRef(null);
+    let intervalRef = useRef<number | null>(null);
 
     useEffect(() => {
-        clearInterval(intervalRef.current);
+        if (intervalRef.current) clearInterval(intervalRef.current);
     }, [])
 
     const handleStart = () => {
@@ -85,19 +87,19 @@ const Timer = () => {
 
     const startInterval = (startRemaining: number) => {
         let rem = startRemaining;
-        clearInterval(intervalRef.current);
+        if(intervalRef.current) clearInterval(intervalRef.current);
         intervalRef.current = setInterval(() => {
             --rem;
             setRemainingTime(rem);
             if (rem <= 0) {
-                clearInterval(intervalRef.current);
+                if(intervalRef.current) clearInterval(intervalRef.current);
                 setState("idle");
             }
         }, 1000)
     }
 
     const handlePause = () => {
-        clearInterval(intervalRef.current);
+        if(intervalRef.current) clearInterval(intervalRef.current);
         setState("paused");
     }
 
@@ -110,7 +112,7 @@ const Timer = () => {
     }
 
     const handleStop = () => {
-        clearInterval(intervalRef.current);
+        if(intervalRef.current) clearInterval(intervalRef.current);
         setState("idle");
         setTotalSec(0);
         setRemainingTime(0);
